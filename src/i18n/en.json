@@ -1,0 +1,30 @@
+{
+  "app": { "name": "Shop Manager", "loading": "Loading…" },
+  "login": {
+    "title": "Sign in",
+    "email": "Email",
+    "send": "Send login link",
+    "sending": "Sending…",
+    "sent": "Check your email at {{email}} and tap the link to sign in."
+  },
+  "setup": {
+    "syncMissing": "Sync is not configured yet. Add VITE_POWERSYNC_URL to .env.local and restart."
+  },
+  "onboarding": {
+    "title": "Create your shop",
+    "name": "Shop name",
+    "create": "Create shop",
+    "creating": "Creating…",
+    "needsInternet": "You need to be online to create your shop.",
+    "firstSync": "Getting your shop ready… this needs internet the first time.",
+    "syncError": "Can't reach the sync server: {{message}}"
+  },
+  "home": {
+    "items": "Items",
+    "addItem": "Add item",
+    "itemName": "Item name",
+    "empty": "No items yet. Add your first one above.",
+    "signOut": "Sign out"
+  },
+  "sync": { "online": "Synced", "offline": "Offline", "uploading": "Syncing…", "pending": "{{count}} change(s) waiting to sync" }
+}

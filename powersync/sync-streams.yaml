@@ -1,0 +1,15 @@
+# Paste into the PowerSync dashboard: instance -> Sync Streams, then Validate and Deploy.
+# Each signed-in user automatically syncs every business they are a member of.
+config:
+  edition: 3
+
+streams:
+  my_business_data:
+    auto_subscribe: true
+    with:
+      user_businesses: SELECT business_id FROM business_members WHERE user_id = auth.user_id()
+    queries:
+      - SELECT * FROM businesses WHERE id IN user_businesses
+      - SELECT * FROM business_members WHERE business_id IN user_businesses
+      - SELECT * FROM locations WHERE business_id IN user_businesses
+      - SELECT * FROM products WHERE business_id IN user_businesses
