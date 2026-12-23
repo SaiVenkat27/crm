@@ -16,7 +16,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.test.sql'))) {
     .split(/\r?\n/)
     .filter((l) => !/^(begin|rollback);$/.test(l.trim()) && !l.startsWith('--'))
     .map((l) =>
-      l.replace(ASSERTION, 'insert into tap_out select $1(').replace(/^select \* from finish\(\);/, 'insert into tap_out select * from finish();'),
+      l.replace(ASSERTION, 'insert into tap_out(line) select $1(').replace(/^select \* from finish\(\);/, 'insert into tap_out(line) select * from finish();'),
     )
     .join('\n');
 
