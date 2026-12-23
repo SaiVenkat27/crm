@@ -31,8 +31,12 @@ describe('toSupabaseOp', () => {
 });
 
 describe('isFatalUploadError', () => {
-  it.each(['22P02', '23505', '23503', '42501'])('treats postgres code %s as fatal (retrying cannot succeed)', (code) => {
+  it.each(['22P02', '23505', '23503'])('treats postgres code %s as fatal (the data itself is invalid)', (code) => {
     expect(isFatalUploadError({ code })).toBe(true);
+  });
+
+  it('keeps permission errors (42501) queued: they can come from server misconfiguration, and discarding would lose shop data', () => {
+    expect(isFatalUploadError({ code: '42501' })).toBe(false);
   });
 
   it('treats network errors and unknown errors as retryable', () => {

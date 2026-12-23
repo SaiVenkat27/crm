@@ -1,4 +1,4 @@
--- Tenant isolation tests (pgTAP). Run: npx supabase test db --linked
+-- Tenant isolation tests (pgTAP). Run: npm run test:db (no Docker needed; always rolled back)
 begin;
 select plan(7);
 

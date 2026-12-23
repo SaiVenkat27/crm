@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:db": "node scripts/test-db.mjs"
   },
   "dependencies": {
     "@journeyapps/wa-sqlite": "^2.0.11",
