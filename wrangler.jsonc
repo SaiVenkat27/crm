@@ -1,0 +1,10 @@
+// Cloudflare Workers static-assets deployment (Workers Builds runs `npm run build` then `npx wrangler deploy`).
+{
+  "name": "crm",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths serve index.html so client-side routes and PWA start_url always load.
+    "not_found_handling": "single-page-application"
+  }
+}
